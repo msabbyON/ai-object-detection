@@ -440,6 +440,25 @@ export function DetectionWorkspace() {
                 <span>50%</span>
                 <span>95% (strict)</span>
               </div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {[0.1, 0.25, 0.5, 0.75].map((preset) => {
+                  const isActive = Math.abs(confidenceThreshold - preset) < 0.005;
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setConfidenceThreshold(preset)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        isActive
+                          ? "bg-blue-600 text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      }`}
+                    >
+                      {Math.round(preset * 100)}%
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Detection Summary & List Card */}
