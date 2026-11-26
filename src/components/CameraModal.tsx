@@ -23,6 +23,19 @@ export function CameraModal({ isOpen, onClose, onCapture }: CameraModalProps) {
   const [isStarting, setIsStarting] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (!isOpen) {
       stopStream();
       return;
