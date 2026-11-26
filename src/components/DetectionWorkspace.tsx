@@ -37,6 +37,7 @@ export function DetectionWorkspace() {
     DEFAULT_CONFIDENCE_THRESHOLD
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [copiedResults, setCopiedResults] = useState(false);
 
   // Filter detections on the client whenever the threshold slider moves.
   const filteredDetections = useMemo(
@@ -199,6 +200,27 @@ export function DetectionWorkspace() {
       link.remove();
       URL.revokeObjectURL(downloadUrl);
     }, "image/png");
+  }
+
+  async function handleCopyResults() {
+    if (!hasDetected || filteredDetections.length === 0) return;
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify(
+          filteredDetections.map(({ label, confidence, box }) => ({
+            label,
+            confidence: Number(confidence.toFixed(4)),
+            box,
+          })),
+          null,
+          2
+        )
+      );
+      setCopiedResults(true);
+      setTimeout(() => setCopiedResults(false), 2000);
+    } catch {
+      setErrorMessage("Could not copy detection results to clipboard.");
+    }
   }
 
   const formattedFileSize = selectedFile
@@ -483,10 +505,21 @@ export function DetectionWorkspace() {
                     </p>
                   )}
                 </div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                  {filteredDetections.length}{" "}
-                  {filteredDetections.length === 1 ? "object" : "objects"}
-                </span>
+                <div className="flex items-center gap-2">
+                  {hasDetected && filteredDetections.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleCopyResults}
+                      className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    >
+                      {copiedResults ? "Copied!" : "Copy JSON"}
+                    </button>
+                  )}
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                    {filteredDetections.length}{" "}
+                    {filteredDetections.length === 1 ? "object" : "objects"}
+                  </span>
+                </div>
               </div>
 
               {!hasDetected ? (
