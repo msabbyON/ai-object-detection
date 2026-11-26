@@ -44,6 +44,15 @@ export function DetectionWorkspace() {
     [detections, confidenceThreshold]
   );
 
+  // Group filtered detections by class label for quick summary counts.
+  const classBreakdown = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of filteredDetections) {
+      counts.set(item.label, (counts.get(item.label) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  }, [filteredDetections]);
+
   // Revoke the object URL when it changes or when the component unmounts.
   useEffect(() => {
     if (!previewUrl) return;
@@ -491,7 +500,25 @@ export function DetectionWorkspace() {
                   lowering the threshold slider.
                 </p>
               ) : (
-                <ul className="mt-3 max-h-[380px] space-y-2.5 overflow-y-auto pr-1">
+                <>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {classBreakdown.map(([label, count]) => (
+                      <span
+                        key={label}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      >
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: getClassColor(label) }}
+                        />
+                        <span className="capitalize">{label}</span>
+                        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                          ×{count}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                  <ul className="mt-3 max-h-[380px] space-y-2.5 overflow-y-auto pr-1">
                   {filteredDetections.map((item) => {
                     const color = getClassColor(item.label);
                     const pct = (item.confidence * 100).toFixed(1);
@@ -524,7 +551,8 @@ export function DetectionWorkspace() {
                       </li>
                     );
                   })}
-                </ul>
+                  </ul>
+                </>
               )}
             </div>
           </aside>
