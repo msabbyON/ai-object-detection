@@ -10,8 +10,8 @@ A responsive Next.js (App Router) and Tailwind CSS web application for running o
 - **Camera Capture**: Take a photo directly from your phone or webcam via the browser camera modal (supports switching front/back cameras).
 - **Secure Server-Side Inference**: All requests go through the Next.js `/api/detect` route, keeping your Ultralytics API key strictly on the server.
 - **Interactive Canvas Overlay**: Renders bounding boxes, dynamic class labels from the API response, and confidence percentages at full image resolution.
-- **Live Confidence Threshold Slider**: Filter detections in real time (default `0.25`, adjustable from `0.05` to `0.95`) without re-sending the image.
-- **Results Summary & PNG Download**: View detection counts, per-object confidence bars, inference time, and download the annotated image as a PNG.
+- **Live Confidence Threshold Slider**: Filter detections in real time (default `0.25`, adjustable from `0.05` to `0.95` with quick presets) without re-sending the image.
+- **Results Summary, Copy JSON & PNG Download**: View detection counts, per-class summary badges, confidence bars, inference time, copy detections as JSON, and download the annotated image as a PNG.
 - **Client & Server Validation**: Validates file type, file extension, file size (max 10 MB), and binary image headers, with clear error messages.
 - **Privacy-First**: Uploaded images are processed in memory and never logged or stored.
 
@@ -75,6 +75,13 @@ Create a `.env.local` file in the project root (see `.env.example`). **Never com
 
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+5. **Run checks**
+
+   ```bash
+   npm run lint
+   npm run typecheck
+   ```
+
 ## Deploying on Vercel
 
 1. Push this repository to GitHub (`main` branch).
@@ -87,6 +94,7 @@ Create a `.env.local` file in the project root (see `.env.example`). **Never com
 
 - `src/app/page.tsx` — Page layout with header, detection workspace, "How it works" section, and footer.
 - `src/app/api/detect/route.ts` — Server-side API route that validates uploads and calls the Ultralytics endpoint.
+- `src/app/api/health/route.ts` — Server readiness check reporting whether environment variables are configured.
 - `src/components/DetectionWorkspace.tsx` — Upload/drag-and-drop, confidence slider, results panel, and download controls.
 - `src/components/CameraModal.tsx` — Browser camera capture modal using `getUserMedia`.
 - `src/lib/validation.ts` — Shared client/server file validation rules and TypeScript types.
