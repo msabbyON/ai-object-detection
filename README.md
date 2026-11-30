@@ -4,6 +4,8 @@ A responsive Next.js (App Router) and Tailwind CSS web application for running o
 
 **Live Demo:** [ai-object-detection-ivory.vercel.app](https://ai-object-detection-ivory.vercel.app)
 
+**Android App (APK):** [Download ai-object-detection.apk](https://github.com/msabbyON/ai-object-detection/releases/latest/download/ai-object-detection.apk)
+
 ## Features
 
 - **Image Upload & Drag-and-Drop**: Upload `.jpg`, `.jpeg`, `.png`, or `.webp` images up to 10 MB.

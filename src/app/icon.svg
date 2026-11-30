@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#2563EB" />
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
   <path
-    d="M16 24V18a2 2 0 0 1 2-2h6M16 40v6a2 2 0 0 0 2 2h6M40 16h6a2 2 0 0 1 2 2v6M40 48h6a2 2 0 0 0 2-2v-6"
+    d="M14 24V16.5A2.5 2.5 0 0 1 16.5 14H24M14 40v7.5A2.5 2.5 0 0 0 16.5 50H24M40 14h7.5A2.5 2.5 0 0 1 50 16.5V24M40 50h7.5A2.5 2.5 0 0 0 50 47.5V40"
     stroke="#FFFFFF"
-    stroke-width="4"
+    stroke-width="4.2"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <circle cx="32" cy="32" r="8" stroke="#FFFFFF" stroke-width="4" />
+  <circle cx="32" cy="32" r="10" stroke="#38BDF8" stroke-width="3" />
+  <circle cx="32" cy="32" r="4.8" fill="#FFFFFF" />
+  <circle cx="41" cy="23" r="2.3" fill="#FACC15" />
 </svg>

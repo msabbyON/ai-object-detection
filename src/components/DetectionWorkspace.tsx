@@ -185,6 +185,28 @@ export function DetectionWorkspace() {
       return;
     }
 
+    const baseName = selectedFile.name.replace(/\.[^.]+$/, "") || "image";
+    const fileName = `${baseName}-detected.png`;
+
+    // Use native Android WebView bridge when running inside the Android APK.
+    const androidBridge = (
+      window as unknown as {
+        AndroidDownloader?: {
+          saveBase64Image?: (dataUrl: string, name: string) => void;
+        };
+      }
+    ).AndroidDownloader;
+
+    if (androidBridge?.saveBase64Image) {
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        androidBridge.saveBase64Image(dataUrl, fileName);
+        return;
+      } catch {
+        // Fall through to standard browser download if bridge fails.
+      }
+    }
+
     canvas.toBlob((blob) => {
       if (!blob) {
         setErrorMessage("Could not export the annotated image.");
@@ -192,9 +214,8 @@ export function DetectionWorkspace() {
       }
       const downloadUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      const baseName = selectedFile.name.replace(/\.[^.]+$/, "") || "image";
       link.href = downloadUrl;
-      link.download = `${baseName}-detected.png`;
+      link.download = fileName;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -317,12 +338,12 @@ export function DetectionWorkspace() {
         </div>
 
         {/* Action Buttons Row */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setIsCameraOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50 sm:flex-initial dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
             >
               <svg
                 className="h-4 w-4"
@@ -346,7 +367,7 @@ export function DetectionWorkspace() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="min-h-[44px] rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 Clear
               </button>
@@ -357,7 +378,7 @@ export function DetectionWorkspace() {
             type="button"
             onClick={handleDetect}
             disabled={isDetecting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isDetecting ? (
               <>
@@ -392,7 +413,7 @@ export function DetectionWorkspace() {
               <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-950">
                 <canvas
                   ref={canvasRef}
-                  className="h-auto max-h-[600px] w-full object-contain"
+                  className="h-auto max-h-[58vh] w-full object-contain sm:max-h-[600px]"
                 />
                 {isDetecting && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/55 px-4 text-center text-white backdrop-blur-[2px]">

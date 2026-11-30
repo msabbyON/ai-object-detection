@@ -41,3 +41,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# android build artifacts & local report docx
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/keystore.properties
+android-app/*.keystore
+android-app/*.jks
+*.apk
+Nyarko_Owusu_Abigail_AI_Report.docx
